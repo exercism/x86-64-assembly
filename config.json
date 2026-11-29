@@ -16,7 +16,7 @@
     "highlightjs_language": "x86asm"
   },
   "test_runner": {
-    "average_run_time": 1
+    "average_run_time": 2
   },
   "files": {
     "solution": [
