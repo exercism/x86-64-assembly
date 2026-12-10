@@ -27,6 +27,20 @@ Most computations are carried out in the CPU's registers.
 Some of the registers are used for a variety of different computations and are called **General Purpose Registers (GPRs)**.
 Others have special or dedicated purposes.
 
+Each size of data has a name:
+
+| size    | name                         |
+| :------ | :--------------------------- |
+| 8-bit   | byte                         |
+| 16-bit  | word                         |
+| 32-bit  | doubleword (or dword)        |
+| 64-bit  | quadword (or qword)          |
+| 128-bit | octword (or double quadword) |
+
+A doubleword is two words, a quadword is four words and an octword is eight words.
+In x86-64, a word is always 16 bits, even though the registers are 64 bits wide.
+This is because the first processors in the family had 16-bit registers, and the name stuck.
+
 In x86-64, there are 16 64-bit General Purpose Registers (GPRs), which can also be accessed as 32-bit, 16-bit, or 8-bit.
 The GPRs are described below, where `n` in `rn` ranges from 8 to 15: `r8`, `r9`, `r10`, `r11`, `r12`, `r13`, `r14` and `r15`.
 
