@@ -8,6 +8,8 @@ on:
 
 jobs:
   ci:
+    # Pushes run the tests only on exercism/x86-64-assembly, not on forks. Pull requests still run tests.
+    if: github.event_name != 'push' || github.repository_owner == 'exercism'
     runs-on: ${{ matrix.os }}
 
     strategy:
@@ -47,7 +49,7 @@ jobs:
   tests:
     name: Tests
     needs: ci
-    if: always()
+    if: always() && (github.event_name != 'push' || github.repository_owner == 'exercism')
     runs-on: ubuntu-26.04
     steps:
       - name: Check that every configuration passed
