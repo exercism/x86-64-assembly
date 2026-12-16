@@ -221,3 +221,25 @@ The others perform sign-extension from `ax` to `dx`, from `eax` to `edx` and fro
 Registers implicitly used in a division, such as `rax` and `rdx`, are always overwritten.
 The values in those registers should be saved before the division if they are necessary later.
 ~~~~
+
+### Sign-Extension Instructions
+
+The names of these instructions describe what they do.
+They all start with `c`, for _convert_, followed by the size of the source and the size of the result:
+
+| Instruction | Name                           | Source | Result    |
+|-------------|--------------------------------|--------|-----------|
+| `cbw`       | Convert Byte to Word           | `al`   | `ax`      |
+| `cwd`       | Convert Word to Doubleword     | `ax`   | `dx:ax`   |
+| `cdq`       | Convert Doubleword to Quadword | `eax`  | `edx:eax` |
+| `cqo`       | Convert Quadword to Octoword   | `rax`  | `rdx:rax` |
+
+In x86 terminology, a _word_ is 16 bits wide, a _doubleword_ is 32 bits, a _quadword_ is 64 bits and an _octoword_ is 128 bits (Intel's manuals call this last size a _double quadword_).
+
+Each of these instructions is usually placed right before an `idiv` of the matching size:
+
+```x86asm
+mov rax, rdi ; rdi holds a signed 64-bit number
+cqo          ; rdx:rax = rax, sign-extended to 128 bits
+idiv rcx     ; rax = quotient, rdx = remainder
+```
