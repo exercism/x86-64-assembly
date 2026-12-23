@@ -232,9 +232,7 @@ They all start with `c`, for _convert_, followed by the size of the source and t
 | `cbw`       | Convert Byte to Word           | `al`   | `ax`      |
 | `cwd`       | Convert Word to Doubleword     | `ax`   | `dx:ax`   |
 | `cdq`       | Convert Doubleword to Quadword | `eax`  | `edx:eax` |
-| `cqo`       | Convert Quadword to Octoword   | `rax`  | `rdx:rax` |
-
-In x86 terminology, a _word_ is 16 bits wide, a _doubleword_ is 32 bits, a _quadword_ is 64 bits and an _octoword_ is 128 bits (Intel's manuals call this last size a _double quadword_).
+| `cqo`       | Convert Quadword to Octword    | `rax`  | `rdx:rax` |
 
 Each of these instructions is usually placed right before an `idiv` of the matching size:
 
