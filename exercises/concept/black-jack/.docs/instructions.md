@@ -32,7 +32,7 @@ Those are the conditions checked in a `jcc` after a `cmp a, b`:
 | jb          | a < b (unsigned)    |
 | ja          | a > b (unsigned)    |
 | jle         | a <= b (signed)     |
-| jge         | a >= b (unsigned)   |
+| jge         | a >= b (signed)     |
 | jbe         | a <= b (unsigned)   |
 | jae         | a >= b (unsigned)   |
 | jne         | a != b              |
